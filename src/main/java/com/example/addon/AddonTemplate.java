@@ -1,10 +1,13 @@
 package com.example.addon;
 
-import com.example.addon.modules.AutoShieldDisabler;
-import com.example.addon.modules.PearlWindCatch;
+import com.example.addon.commands.CommandExample;
+import com.example.addon.hud.HudExample;
+import com.example.addon.modules.ModuleExample;
 import com.mojang.logging.LogUtils;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
+import meteordevelopment.meteorclient.commands.Commands;
+import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.hud.HudGroup;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
@@ -17,11 +20,16 @@ public class AddonTemplate extends MeteorAddon {
 
     @Override
     public void onInitialize() {
-        LOG.info("Initializing addon");
+        LOG.info("Initializing Meteor Addon Template");
 
-        Modules.get().add(new AutoShieldDisabler());
-        Modules.get().add(new PearlWindCatch("auto-pearl-catch", false));
-        Modules.get().add(new PearlWindCatch("diagonal-pearl-catch", true));
+        // Modules
+        Modules.get().add(new ModuleExample());
+
+        // Commands
+        Commands.add(new CommandExample());
+
+        // HUD
+        Hud.get().register(HudExample.INFO);
     }
 
     @Override
